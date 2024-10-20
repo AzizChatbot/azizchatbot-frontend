@@ -2242,7 +2242,7 @@ natural-compare@^1.4.0:
 
 "next-jwt-auth@https://github.com/xAbdaziz/next-jwt-auth.git":
   version "1.2.2"
-  resolved "https://github.com/xAbdaziz/next-jwt-auth.git#1674263071645afb9a52bf8f5ffa19d67f2e0d41"
+  resolved "https://github.com/xAbdaziz/next-jwt-auth.git#2953fdfb43e2e928617171af71be01bc4947e443"
   dependencies:
     axios "^1.6.8"
     js-cookie "^3.0.5"

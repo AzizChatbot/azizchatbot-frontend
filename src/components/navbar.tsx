@@ -36,7 +36,7 @@ export default function Navbar() {
   const { isLoggedIn } = useJWTAuthContext()
 
   return (
-    <NavigationMenu className="mx-auto my-6 min-w-full flex items-center justify-between px-6">
+    <NavigationMenu className="mx-auto my-6 min-w-full flex items-center justify-between px-40">
       {/* Left side: Logo */}
       <div className="flex items-center">
         <Link href="/" passHref className="flex items-center space-x-2">
