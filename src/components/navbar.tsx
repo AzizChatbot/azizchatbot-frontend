@@ -1,3 +1,5 @@
+'use client';
+
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -12,6 +14,7 @@ import Link from "next/link";
 
 import Image from 'next/image'
 import AzizLogo from '../../public/AzizLogo.png'
+import { useJWTAuthContext } from "@/lib/Auth";
 
 const baseNavigation = [
   { name: "Chat", href: "/chat" },
@@ -29,6 +32,9 @@ const loggedInNavigation = [
 ];
 
 export default function Navbar() {
+
+  const { isLoggedIn } = useJWTAuthContext()
+
   return (
     <NavigationMenu className="mx-auto my-6 min-w-full flex items-center justify-between px-6">
       {/* Left side: Logo */}
@@ -59,10 +65,10 @@ export default function Navbar() {
         </NavigationMenuList>
       </div>
 
-      {/* Right side: Logged In Navigation and Theme Toggle */}
+      {/* Right side: Logged In/Out Navigation and Theme Toggle */}
       <div className="flex items-center space-x-4">
         <NavigationMenuList className="flex space-x-4">
-          {loggedOutNavigation.map((item) => (
+          {(isLoggedIn ? loggedInNavigation : loggedOutNavigation).map((item) => (
             <NavigationMenuItem key={item.name}>
               <Link href={item.href} legacyBehavior passHref>
                 <NavigationMenuLink className={navigationMenuTriggerStyle()}>
