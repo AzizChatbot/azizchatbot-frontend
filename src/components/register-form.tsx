@@ -208,7 +208,11 @@ export default function RegisterForm() {
                 <Button type="submit" className="w-full">
                   إنشاء حساب
                 </Button>
-                <Button variant="outline" className="w-full" onClick={universityLogin}>
+                <Button
+                  variant="outline"
+                  className="w-full"
+                  onClick={universityLogin}
+                >
                   تسجيل الدخول بحساب الجامعة
                 </Button>
               </div>

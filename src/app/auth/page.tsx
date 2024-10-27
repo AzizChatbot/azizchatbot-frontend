@@ -1,21 +1,22 @@
-import { useRouter } from "next/router";
-import { useEffect } from "react";
+"use client";
+
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, Suspense } from "react";
 
 import Cookies from "js-cookie";
 
 import { useToast } from "@/hooks/use-toast";
 
-export default function AuthPage() {
+function AuthPageContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { toast } = useToast();
 
   useEffect(() => {
-    const {
-      accessToken,
-      accessTokenExpiresAt,
-      refreshToken,
-      refreshTokenExpiresAt,
-    } = router.query;
+    const accessToken = searchParams.get('accessToken');
+    const accessTokenExpiresAt = searchParams.get('accessTokenExpiresAt');
+    const refreshToken = searchParams.get('refreshToken');
+    const refreshTokenExpiresAt = searchParams.get('refreshTokenExpiresAt');
 
     if (
       accessToken &&
@@ -47,7 +48,15 @@ export default function AuthPage() {
         router.push("/auth/login");
       }, 2000);
     }
-  }, [router]);
+  }, [router, searchParams, toast]);
 
   return <p>جاري تسجيل الدخول...</p>;
+}
+
+export default function AuthPage() {
+  return (
+    <Suspense fallback={<p>جاري العمل...</p>}>
+      <AuthPageContent />
+    </Suspense>
+  );
 }
