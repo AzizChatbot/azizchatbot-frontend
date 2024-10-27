@@ -90,6 +90,10 @@ export default function LoginForm() {
     }
   }
 
+  function universityLogin() {
+    router.push("api/auth/login/university");
+  }
+
   return (
     <div className="flex flex-col min-h-[50vh] h-full w-full items-center justify-center px-4 rtl">
       <Card className="mx-auto max-w-sm">
@@ -147,7 +151,11 @@ export default function LoginForm() {
                 <Button type="submit" className="w-full">
                   تسجيل الدخول
                 </Button>
-                <Button variant="outline" className="w-full">
+                <Button
+                  variant="outline"
+                  className="w-full"
+                  onClick={universityLogin}
+                >
                   تسجيل الدخول بحساب الجامعة
                 </Button>
               </div>
