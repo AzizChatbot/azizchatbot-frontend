@@ -102,7 +102,7 @@ export default function RegisterForm() {
   }
 
   function universityLogin() {
-    router.push("api/auth/login/university");
+    router.push("/api/auth/login/university");
   }
 
   return (

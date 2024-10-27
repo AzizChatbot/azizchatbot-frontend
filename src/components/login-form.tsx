@@ -91,7 +91,7 @@ export default function LoginForm() {
   }
 
   function universityLogin() {
-    router.push("api/auth/login/university");
+    router.push("/api/auth/login/university");
   }
 
   return (

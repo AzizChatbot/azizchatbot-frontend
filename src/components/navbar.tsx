@@ -22,8 +22,8 @@ const baseNavigation = [
 ];
 
 const loggedOutNavigation = [
-  { name: "Login", href: "/login" },
-  { name: "Register", href: "/register" },
+  { name: "Login", href: "/auth/login" },
+  { name: "Register", href: "/auth/register" },
 ];
 
 const loggedInNavigation = [
