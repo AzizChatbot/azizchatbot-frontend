@@ -22,20 +22,21 @@ export const authConfig: JWTAuthConfig = {
     user: { url: "/profile", method: "get" },
   },
   pages: {
-    login: { url: "/login" },
+    login: { url: "/auth/login" },
   },
   unauthorizedStatusCode: 401,
   userFetchIntervalMS: 5000,
 };
 
-export const { JWTAuthContext, JWTAuthProvider } = createJWTAuthProvider<LoggedInUser>()
+export const { JWTAuthContext, JWTAuthProvider } =
+  createJWTAuthProvider<LoggedInUser>();
 
 export const useJWTAuthContext = () => {
-  const context = useContext(JWTAuthContext)
+  const context = useContext(JWTAuthContext);
 
   if (!context) {
-    throw new Error('JWTAuthContext not found, please check the provider')
+    throw new Error("JWTAuthContext not found, please check the provider");
   }
 
-  return context
-}
+  return context;
+};

@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import Link from "next/link";
+
 import { z } from "zod";
-import { useRouter } from "next/navigation";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+
 import {
   Form,
   FormControl,
@@ -13,104 +14,153 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
+import { useToast } from "@/hooks/use-toast";
+
 import { useJWTAuthContext } from "@/lib/Auth";
 
-const LoginSchema = z.object({
-  email: z.string().email({
-    message: "البريد الإلكتروني غير صالح",
-  }),
-  password: z.string().regex(/^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?!.* ).{8,16}$/, {
-    message: "كلمة المرور مطلوبة",
-  }),
+import { useRouter } from "next/navigation";
+
+const formSchema = z.object({
+  email: z.string().email({ message: "البريد الإلكتروني غير صحيح" }),
+  password: z
+    .string()
+    .min(8, { message: "يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل" })
+    .max(16, { message: "يجب ألا تزيد كلمة المرور عن 16 حرفًا" })
+    .regex(/[0-9]/, {
+      message: "يجب أن تحتوي كلمة المرور على رقم واحد على الأقل",
+    })
+    .regex(/[a-z]/, {
+      message: "يجب أن تحتوي كلمة المرور على حرف صغير واحد على الأقل",
+    })
+    .regex(/[A-Z]/, {
+      message: "يجب أن تحتوي كلمة المرور على حرف كبير واحد على الأقل",
+    })
+    .refine((value) => !/\s/.test(value), {
+      message: "يجب ألا تحتوي كلمة المرور على مسافات",
+    }),
 });
 
-const LoginForm = () => {
-  const [loading, setLoading] = useState(false);
+export default function LoginForm() {
   const router = useRouter();
-  const form = useForm({
-    resolver: zodResolver(LoginSchema),
+  const { loginWithCredentials } = useJWTAuthContext();
+  const { toast } = useToast();
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
     defaultValues: {
       email: "",
       password: "",
     },
   });
 
-  const { loginWithCredentials } = useJWTAuthContext();
-
-  const onSubmit = async (data: z.infer<typeof LoginSchema>) => {
-    setLoading(true);
+  async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
       const isSuccess = await loginWithCredentials({
-        email: data.email,
-        password: data.password,
+        email: values.email,
+        password: values.password,
       });
+
       if (isSuccess) {
-        router.push("/chat");
+        toast({
+          title: "تم تسجيل الدخول بنجاح",
+          description: "جاري تحويلك إلى صفحة الدردشة",
+          className: "bg-green-500",
+        });
+        setTimeout(() => {
+          router.push("/chat");
+        }, 2000);
       }
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setLoading(false);
+    } catch (error: any) {
+      console.log("Error:", error);
+      console.log(error);
+      toast({
+        title: "حدث خطأ",
+        description: error.response.data.message,
+        className: "bg-red-500",
+      });
     }
-  };
+  }
 
   return (
-    <div className="flex justify-center items-center min-h-screen p-4">
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-          <div className="space-y-4">
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-right block">
-                    البريد الإلكتروني
-                  </FormLabel>
-                  <FormControl>
-                    <Input
-                      {...field}
-                      type="email"
-                      placeholder="student@stu.kau.edu.sa"
-                      className="text-right w-full"
-                      dir="rtl"
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="password"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-right block">
-                    كلمة المرور
-                  </FormLabel>
-                  <FormControl>
-                    <Input
-                      {...field}
-                      type="password"
-                      placeholder="كلمة المرور"
-                      className="text-right w-full"
-                      dir="rtl"
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+    <div className="flex flex-col min-h-[50vh] h-full w-full items-center justify-center px-4 rtl">
+      <Card className="mx-auto max-w-sm">
+        <CardHeader>
+          <CardTitle className="text-2xl text-right">تسجيل الدخول</CardTitle>
+          <CardDescription className="text-right">
+            أدخل بريدك الإلكتروني وكلمة المرور للوصول إلى حسابك
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+              <div className="grid gap-4">
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem className="grid gap-2">
+                      <FormLabel htmlFor="email" className="text-right">
+                        البريد الإلكتروني
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          id="email"
+                          placeholder="johndoe@mail.com"
+                          type="email"
+                          autoComplete="email"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage className="text-red-500 text-sm" />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="password"
+                  render={({ field }) => (
+                    <FormItem className="grid gap-2">
+                      <FormLabel htmlFor="password" className="text-right">
+                        كلمة المرور
+                      </FormLabel>
+                      <FormControl>
+                        <PasswordInput
+                          id="password"
+                          placeholder="******"
+                          autoComplete="current-password"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage className="text-red-500 text-sm" />
+                    </FormItem>
+                  )}
+                />
+                <Button type="submit" className="w-full">
+                  تسجيل الدخول
+                </Button>
+                <Button variant="outline" className="w-full">
+                  تسجيل الدخول بحساب الجامعة
+                </Button>
+              </div>
+            </form>
+          </Form>
+          <div className="mt-4 text-center text-sm">
+            ليس لديك حساب؟{" "}
+            <Link href="#" className="underline">
+              سجل الآن
+            </Link>
           </div>
-          <Button type="submit" className="w-full" size="lg" disabled={loading}>
-            {loading ? "جاري التحميل..." : "دخول"}
-          </Button>
-        </form>
-      </Form>
+        </CardContent>
+      </Card>
     </div>
   );
-};
-
-export default LoginForm;
+}
