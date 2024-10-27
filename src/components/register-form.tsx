@@ -209,6 +209,7 @@ export default function RegisterForm() {
                   إنشاء حساب
                 </Button>
                 <Button
+                  type="button"
                   variant="outline"
                   className="w-full"
                   onClick={universityLogin}
