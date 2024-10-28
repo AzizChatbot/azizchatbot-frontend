@@ -164,7 +164,7 @@ export default function LoginForm() {
           </Form>
           <div className="mt-4 text-center text-sm">
             ليس لديك حساب؟{" "}
-            <Link href="#" className="underline">
+            <Link href="/auth/register" className="underline">
               سجل الآن
             </Link>
           </div>

@@ -221,7 +221,7 @@ export default function RegisterForm() {
           </Form>
           <div className="mt-4 text-center text-sm">
             لديك حساب بالفعل؟{" "}
-            <Link href="#" className="underline">
+            <Link href="/auth/login" className="underline">
               تسجيل الدخول
             </Link>
           </div>
