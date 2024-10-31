@@ -1,9 +1,10 @@
-import Navbar from "@/components/navbar"
+import Navbar from "@/components/navbar";
+import Navbar1 from "@/components/navbar";
 
 export default function Page() {
-  return(
+  return (
     <div>
-      <Navbar />
+      <Navbar1 />
     </div>
-  )
+  );
 }

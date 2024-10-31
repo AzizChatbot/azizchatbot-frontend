@@ -1,36 +1,52 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
+import { Menu } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  navigationMenuTriggerStyle,
-} from "@/components/ui/navigation-menu";
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
+
+import AzizLogo from "@/../public/AzizLogo.png";
+import Image from "next/image";
 
 import ThemeToggle from "./theme-toggle";
 
 import Link from "next/link";
 
-import Image from "next/image";
-import AzizLogo from "../../public/AzizLogo.png";
 import { useJWTAuthContext } from "@/lib/Auth";
 
-import { useEffect, useState } from "react";
+type NavigationItem = {
+  name: string;
+  href: string;
+  variant?:
+    | "default"
+    | "outline"
+    | "link"
+    | "destructive"
+    | "secondary"
+    | "ghost";
+};
 
-const baseNavigation = [
+const baseNavigation: NavigationItem[] = [
+  { name: "Home", href: "/" },
   { name: "Chat", href: "/chat" },
-  { name: "About Us", href: "/about-us" },
 ];
 
-const loggedOutNavigation = [
-  { name: "Login", href: "/auth/login" },
+const loggedOutNavigation: NavigationItem[] = [
+  { name: "Login", href: "/auth/login", variant: "outline" },
   { name: "Register", href: "/auth/register" },
 ];
 
-const loggedInNavigation = [
+const loggedInNavigation: NavigationItem[] = [
   { name: "Profile", href: "/profile" },
-  { name: "Logout", href: "/logout" },
+  { name: "Logout", href: "/logout", variant: "outline" },
 ];
 
 export default function Navbar() {
@@ -44,51 +60,93 @@ export default function Navbar() {
   }, [isLoggedIn]);
 
   if (loading) {
-    return null; // or a loading spinner, e.g., <div>Loading...</div>
+    return null; // Or a loading indicator if you prefer
   }
 
+  const authNavigation = isLoggedIn ? loggedInNavigation : loggedOutNavigation;
+
   return (
-    <NavigationMenu className="mx-auto my-6 min-w-full flex items-center justify-between px-40">
-      {/* Left side: Logo */}
-      <div className="flex items-center">
-        <Link href="/" passHref className="flex items-center space-x-2">
-          <Image src={AzizLogo} alt="Logo" width={40} height={40} />
-          <span className="text-xl font-bold">Aziz Chatbot</span>
-        </Link>
-      </div>
-
-      {/* Center: Base Navigation */}
-      <div className="absolute left-1/2 transform -translate-x-1/2">
-        <NavigationMenuList className="flex space-x-6">
-          {baseNavigation.map((item) => (
-            <NavigationMenuItem key={item.name}>
-              <Link href={item.href} legacyBehavior passHref>
-                <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+    <nav className="fixed left-0 right-0 top-0 z-50 w-full border-b bg-background">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        {/* Desktop Navigation */}
+        <div className="hidden w-full items-center justify-between lg:flex">
+          <div className="flex items-center gap-6">
+            <div className="flex items-center gap-2">
+              <Image src={AzizLogo} className="w-8" alt="logo" />
+              <span className="text-xl font-bold">Aziz Chatbot</span>
+            </div>
+            <div className="flex items-center space-x-1">
+              {baseNavigation.map((item) => (
+                <Link
+                  key={item.name}
+                  className={cn(
+                    "text-muted-foreground",
+                    buttonVariants({ variant: "ghost" })
+                  )}
+                  href={item.href}
+                >
                   {item.name}
-                </NavigationMenuLink>
-              </Link>
-            </NavigationMenuItem>
-          ))}
-        </NavigationMenuList>
-      </div>
-
-      {/* Right side: Logged In/Out Navigation and Theme Toggle */}
-      <div className="flex items-center space-x-4">
-        <NavigationMenuList className="flex space-x-4">
-          {(isLoggedIn ? loggedInNavigation : loggedOutNavigation).map(
-            (item) => (
-              <NavigationMenuItem key={item.name}>
-                <Link href={item.href} legacyBehavior passHref>
-                  <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                    {item.name}
-                  </NavigationMenuLink>
                 </Link>
-              </NavigationMenuItem>
-            )
-          )}
-        </NavigationMenuList>
-        <ThemeToggle />
+              ))}
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            {authNavigation.map((item) => (
+              <Button key={item.name} variant={item.variant || "default"}>
+                <Link href={item.href}>{item.name}</Link>
+              </Button>
+            ))}
+            <ThemeToggle />
+          </div>
+        </div>
+
+        {/* Mobile Navigation */}
+        <div className="flex w-full items-center justify-between lg:hidden">
+          <div className="flex items-center gap-2">
+            <Image src={AzizLogo} className="w-8" alt="logo" />
+            <span className="text-xl font-bold">Aziz Chatbot</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="outline" size="icon">
+                  <Menu className="size-4" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent className="flex flex-col h-full">
+                <SheetHeader className="flex justify-between">
+                  <SheetTitle>
+                    <div className="flex items-center gap-2">
+                      <Image src={AzizLogo} className="w-8" alt="logo" />
+                      <span className="text-xl font-bold">Aziz Chatbot</span>
+                    </div>
+                  </SheetTitle>
+                </SheetHeader>
+                <div className="flex flex-col gap-4 flex-grow my-8">
+                  {baseNavigation.map((item) => (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      className="font-semibold"
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                </div>
+                <div className="border-t my-4" />
+                <div className="flex flex-col gap-3 pb-4">
+                  {authNavigation.map((item) => (
+                    <Button key={item.name} variant={item.variant || "default"}>
+                      <Link href={item.href}>{item.name}</Link>
+                    </Button>
+                  ))}
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
+        </div>
       </div>
-    </NavigationMenu>
+    </nav>
   );
 }
