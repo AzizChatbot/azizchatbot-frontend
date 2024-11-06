@@ -11,8 +11,8 @@ const cairo = Cairo({
 });
 
 export const metadata: Metadata = {
-  title: "AzizChatbot",
-  description: "A Chatbot for King Aziz University",
+  title: "عزيز المساعد الذكي",
+  description: "المساعد الذكي لجامعة الملك عبدالعزيز",
 };
 
 export default function RootLayout({

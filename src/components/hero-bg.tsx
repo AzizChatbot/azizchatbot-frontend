@@ -9,7 +9,7 @@ import { useTheme } from "next-themes";
 
 export default function HeroBg() {
   const [init, setInit] = useState(false);
-  const { theme } = useTheme();
+  const { resolvedTheme } = useTheme();
   const [color, setColor] = useState("#000000");
 
   useEffect(() => {
@@ -21,12 +21,12 @@ export default function HeroBg() {
   }, []);
 
   useEffect(() => {
-    if (theme === "dark") {
+    if (resolvedTheme === "dark") {
       setColor("#ffffff");
     } else {
       setColor("#000000");
     }
-  }, [theme]);
+  }, [resolvedTheme]);
 
   const options: ISourceOptions = useMemo(
     () => ({
@@ -73,7 +73,7 @@ export default function HeroBg() {
         },
       },
     }),
-    [color] // Include color in the dependency array
+    [color]
   );
 
   if (init) {
