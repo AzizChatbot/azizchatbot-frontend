@@ -1,3 +1,4 @@
+import Faq from "@/components/faq";
 import Features from "@/components/features";
 import Hero from "@/components/hero";
 import Navbar from "@/components/navbar";
@@ -10,6 +11,8 @@ export default function Page() {
       <Hero />
       <Separator />
       <Features />
+      <Separator />
+      <Faq />
     </div>
   );
 }
