@@ -6,7 +6,6 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import AuthProvider from "@/components/auth-provider";
 
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { Toaster } from "@/components/ui/toaster";
 
 const cairo = Cairo({
@@ -28,11 +27,8 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${cairo.className} antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <SidebarProvider>
-            <SidebarTrigger />
-            <AuthProvider>{children}</AuthProvider>
-            <Toaster />
-          </SidebarProvider>
+          <AuthProvider>{children}</AuthProvider>
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>
