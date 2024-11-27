@@ -41,7 +41,7 @@ export default function ChatSidebarContent() {
     };
 
     fetchChats();
-  }, [apiClient]);
+  }, []);
 
   return (
     <SidebarContent dir="rtl">

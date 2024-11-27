@@ -6,7 +6,7 @@ import ChatSidebarFooter from "./chat-sidebar-footer";
 
 export default function ChatSidebar() {
   return (
-    <Sidebar side="right">
+    <Sidebar side="right" variant="inset">
       <ChatSidebarHeader />
       <ChatSidebarContent />
       <ChatSidebarFooter />
