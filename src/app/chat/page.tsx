@@ -6,7 +6,7 @@ import Image from "next/image";
 
 export default function ChatPage() {
   return (
-    <div className="flex flex-col h-screen">
+    <div className="flex flex-col h-full">
       <div className="flex-grow flex items-center justify-center overflow-hidden">
         <div className="h-full w-11/12 mx-auto md:w-3/4 flex flex-col items-center justify-center">
           <Image src={AzizLogo} alt="Aziz Logo" height={"150"} width={"150"}/>
@@ -16,7 +16,7 @@ export default function ChatPage() {
           <p className="text-center text-xl">مرحباً بك في المساعد الأكاديمي الذكي لجامعة الملك عبدالعزيز. كيف يمكنني مساعدتك اليوم؟</p>
         </div>
       </div>
-      <div className="py-1">
+      <div className="flex-none py-1">
         <ChatInput />
       </div>
     </div>
