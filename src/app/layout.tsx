@@ -16,6 +16,7 @@ const cairo = Cairo({
 export const metadata: Metadata = {
   title: "عزيز المساعد الذكي",
   description: "المساعد الذكي لجامعة الملك عبدالعزيز",
+  viewport: "width=device-width, initial-scale=1",
 };
 
 export default function RootLayout({
