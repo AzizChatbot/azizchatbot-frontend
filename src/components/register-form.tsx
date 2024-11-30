@@ -102,7 +102,7 @@ export default function RegisterForm() {
   }
 
   function universityLogin() {
-    router.push("/api/auth/login/university");
+    router.push(`${process.env.NEXT_PUBLIC_BACKEND_URL}/auth/login/university`);
   }
 
   return (

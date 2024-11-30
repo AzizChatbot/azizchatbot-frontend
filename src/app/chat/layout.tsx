@@ -16,14 +16,7 @@ export default function ChatLayout({ children }: ChatLayoutProps) {
           <div className="flex-none">
             <ChatHeader />
           </div>
-
-          <div className="flex-grow overflow-hidden">
-            {children}
-          </div>
-
-          <div className="flex-none py-1">
-            <ChatInput />
-          </div>
+          {children}
         </div>
       </SidebarInset>
     </SidebarProvider>
