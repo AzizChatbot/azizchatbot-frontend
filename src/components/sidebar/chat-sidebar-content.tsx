@@ -8,6 +8,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from "@/components/ui/sidebar";
 
 import { useJWTAuthContext } from "@/lib/Auth";
@@ -26,6 +27,7 @@ interface Chat {
 export default function ChatSidebarContent() {
   const [chats, setChats] = useState<Chat[]>([]);
   const { apiClient } = useJWTAuthContext();
+  const { setOpenMobile } = useSidebar();
 
   useEffect(() => {
     const fetchChats = async () => {
@@ -57,6 +59,7 @@ export default function ChatSidebarContent() {
                 <SidebarMenuButton
                   asChild
                   className="text-pretty text-right py-5 border"
+                  onClick={() => setOpenMobile(false)}
                 >
                   <Link href={`/chat/${chat._id}`} prefetch={false}>
                     <MessageSquare />
