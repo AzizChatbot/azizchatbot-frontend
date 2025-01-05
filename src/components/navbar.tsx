@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import { Menu } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -20,7 +18,7 @@ import ThemeToggle from "./theme-toggle";
 
 import Link from "next/link";
 
-import { useJWTAuthContext } from "@/lib/Auth";
+import { useSession } from "@/hooks/use-session";
 
 type NavigationItem = {
   name: string;
@@ -50,23 +48,15 @@ const loggedInNavigation: NavigationItem[] = [
 ];
 
 export default function Navbar() {
-  const { isLoggedIn } = useJWTAuthContext();
-  const [loading, setLoading] = useState(true);
+  const session = useSession();
 
-  useEffect(() => {
-    if (isLoggedIn !== undefined) {
-      setLoading(false);
-    }
-  }, [isLoggedIn]);
-
-  if (loading) {
-    return null;
-  }
-
-  const authNavigation = isLoggedIn ? loggedInNavigation : loggedOutNavigation;
+  const authNavigation = session.data?.user ? loggedInNavigation : loggedOutNavigation;
 
   return (
-    <nav className="fixed left-0 right-0 top-0 z-50 w-full border-b bg-background" dir="rtl">
+    <nav
+      className="fixed left-0 right-0 top-0 z-50 w-full border-b bg-background"
+      dir="rtl"
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Desktop Navigation */}
         <div className="hidden w-full items-center justify-between lg:flex">
@@ -119,7 +109,9 @@ export default function Navbar() {
                   <SheetTitle>
                     <div className="flex items-center gap-2">
                       <Image src={AzizLogo} className="w-8" alt="logo" />
-                      <span className="text-xl font-bold">عزيز المساعد الذكي</span>
+                      <span className="text-xl font-bold">
+                        عزيز المساعد الذكي
+                      </span>
                     </div>
                   </SheetTitle>
                 </SheetHeader>

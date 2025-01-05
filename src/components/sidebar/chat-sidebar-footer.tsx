@@ -4,20 +4,15 @@ import { SidebarFooter } from "@/components/ui/sidebar";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 
-import { useJWTAuthContext } from "@/lib/Auth";
-
 import { useRouter } from "next/navigation";
 
 import { LogOut } from "lucide-react";
+import { useSession } from "@/hooks/use-session";
 
 export default function ChatSidebarFooter() {
-  const { user, logout } = useJWTAuthContext();
+  const session = useSession();
+  const user = session.data?.user;
   const router = useRouter();
-
-  const handleLogout = () => {
-    logout();
-    router.push("/auth/login");
-  };
 
   return (
     <SidebarFooter className="flex flex-col py-2" dir="rtl">
@@ -32,7 +27,7 @@ export default function ChatSidebarFooter() {
         <Button
           variant="ghost"
           size="icon"
-          onClick={handleLogout}
+          onClick={() => router.push("/logout")}
         >
           <LogOut />
         </Button>

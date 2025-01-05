@@ -11,7 +11,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 
-import { useJWTAuthContext } from "@/lib/Auth";
+import axios from "axios";
 
 import { History, MessageSquare } from "lucide-react";
 
@@ -19,24 +19,20 @@ import Link from "next/link";
 
 import { useEffect, useState } from "react";
 
-interface Chat {
-  _id: string;
-  chatName: string;
-}
+import { Chat } from "@/types/chat";
 
 export default function ChatSidebarContent() {
   const [chats, setChats] = useState<Chat[]>([]);
-  const { apiClient } = useJWTAuthContext();
   const { setOpenMobile } = useSidebar();
 
   useEffect(() => {
     const fetchChats = async () => {
       try {
-        const response = await apiClient().get(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/chat`
+        const response = await axios.get(
+          `${process.env.NEXT_PUBLIC_BACKEND_URL}/chat`,
+          { withCredentials: true }
         );
         setChats(response.data);
-        console.log("Fetched chat history:", response.data);
       } catch (error) {
         console.error("Failed to fetch chat history:", error);
       }
@@ -55,13 +51,13 @@ export default function ChatSidebarContent() {
         <SidebarGroupContent className="pt-2">
           <SidebarMenu>
             {chats.map((chat) => (
-              <SidebarMenuItem key={chat._id} className="px-2">
+              <SidebarMenuItem key={chat.id} className="px-2">
                 <SidebarMenuButton
                   asChild
                   className="text-pretty text-right py-5 border"
                   onClick={() => setOpenMobile(false)}
                 >
-                  <Link href={`/chat/${chat._id}`} prefetch={false}>
+                  <Link href={`/chat/${chat.id}`} prefetch={false}>
                     <MessageSquare />
                     {chat.chatName}
                   </Link>

@@ -4,7 +4,7 @@ import Markdown from "react-markdown";
 
 import { useEffect, useState, use, useRef, ElementRef } from "react";
 
-import { Message } from "@/types/Chat";
+import { Message } from "@/types/chat";
 
 import {
   ChatBubble,
@@ -16,8 +16,10 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 
 import AzizLogo from "@/../public/AzizLogo.png";
 
-import { useJWTAuthContext } from "@/lib/Auth";
 import ChatInput from "@/components/chat-input";
+
+import axios from "axios";
+import { useSession } from "@/hooks/use-session";
 
 type PageProps = {
   params: Promise<{
@@ -28,10 +30,11 @@ type PageProps = {
 export default function ChatPage(props: PageProps) {
   const params = use(props.params);
   const { id } = params;
-  const { user, apiClient } = useJWTAuthContext();
   const [error, setError] = useState<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const scrollRef = useRef<ElementRef<"div">>(null);
+  const session = useSession();
+  const user = session.data?.user;
 
   useEffect(() => {
     scrollRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -40,8 +43,9 @@ export default function ChatPage(props: PageProps) {
   useEffect(() => {
     const fetchMessages = async () => {
       try {
-        const msgReq = await apiClient().get(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/chat/${id}/messages`
+        const msgReq = await axios.get(
+          `${process.env.NEXT_PUBLIC_BACKEND_URL}/chat/${id}/messages`,
+          { withCredentials: true }
         );
 
         if (msgReq.status !== 200) {

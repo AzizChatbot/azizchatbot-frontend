@@ -26,8 +26,7 @@ import { PasswordInput } from "@/components/ui/password-input";
 import { useToast } from "@/hooks/use-toast";
 
 import { useRouter } from "next/navigation";
-
-import axios from "axios";
+import { authClient } from "@/lib/auth";
 
 const formSchema = z
   .object({
@@ -70,39 +69,57 @@ export default function RegisterForm() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    try {
-      const req = await axios.post(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/auth/register`,
-        {
-          name: values.name,
-          email: values.email,
-          password: values.password,
-        }
-      );
-
-      if (req.status === 201) {
-        toast({
-          title: "تم إنشاء الحساب بنجاح",
-          description: "جاري تحويلك إلى صفحة تسجيل الدخول",
-          className: "bg-green-500",
-        });
-        setTimeout(() => {
-          router.push("/auth/login");
-        }, 2000);
-      }
-    } catch (error: any) {
-      console.log("Error:", error);
-      console.log(error);
-      toast({
-        title: "حدث خطأ",
-        description: error.response.data.message,
-        className: "bg-red-500",
-      });
-    }
+    await authClient.signUp.email({
+      name: values.name,
+      email: values.email,
+      password: values.password,
+      fetchOptions: {
+        onSuccess: () => {
+          toast({
+            title: "تم إنشاء الحساب بنجاح",
+            description: "جاري تحويلك إلى المحادثة",
+            className: "bg-green-500",
+          });
+          setTimeout(() => {
+            router.push("/chat");
+          }, 2000);
+        },
+        onError: (error) => {
+          console.error(error);
+          toast({
+            title: "حدث خطأ",
+            description: error.error.message,
+            className: "bg-red-500",
+          });
+        },
+      },
+    });
   }
 
   function universityLogin() {
-    router.push(`${process.env.NEXT_PUBLIC_BACKEND_URL}/auth/login/university`);
+    authClient.signIn.social({
+      provider: "google",
+      fetchOptions: {
+        onSuccess: () => {
+          toast({
+            title: "تم تسجيل الدخول بنجاح",
+            description: "جاري تحويلك إلى صفحة الدردشة",
+            className: "bg-green-500",
+          });
+          setTimeout(() => {
+            router.push("/chat");
+          }, 2000);
+        },
+        onError: (error) => {
+          console.error(error);
+          toast({
+            title: "حدث خطأ",
+            description: error.error.message,
+            className: "bg-red-500",
+          });
+        },
+      },
+    });
   }
 
   return (

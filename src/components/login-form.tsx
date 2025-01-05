@@ -26,7 +26,7 @@ import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { useToast } from "@/hooks/use-toast";
 
-import { useJWTAuthContext } from "@/lib/Auth";
+import { authClient } from "@/lib/auth";
 
 import { useRouter } from "next/navigation";
 
@@ -52,7 +52,6 @@ const formSchema = z.object({
 
 export default function LoginForm() {
   const router = useRouter();
-  const { loginWithCredentials } = useJWTAuthContext();
   const { toast } = useToast();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -63,35 +62,56 @@ export default function LoginForm() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    try {
-      const isSuccess = await loginWithCredentials({
-        email: values.email,
-        password: values.password,
-      });
-
-      if (isSuccess) {
-        toast({
-          title: "تم تسجيل الدخول بنجاح",
-          description: "جاري تحويلك إلى صفحة الدردشة",
-          className: "bg-green-500",
-        });
-        setTimeout(() => {
-          router.push("/chat");
-        }, 2000);
-      }
-    } catch (error: any) {
-      console.log("Error:", error);
-      console.log(error);
-      toast({
-        title: "حدث خطأ",
-        description: error.response.data.message,
-        className: "bg-red-500",
-      });
-    }
+    await authClient.signIn.email({
+      email: values.email,
+      password: values.password,
+      fetchOptions: {
+        onSuccess: () => {
+          toast({
+            title: "تم تسجيل الدخول بنجاح",
+            description: "جاري تحويلك إلى صفحة الدردشة",
+            className: "bg-green-500",
+          });
+          setTimeout(() => {
+            router.push("/chat");
+          }, 2000);
+        },
+        onError: (error) => {
+          console.error(error);
+          toast({
+            title: "حدث خطأ",
+            description: error.error.message,
+            className: "bg-red-500",
+          });
+        },
+      },
+    });
   }
 
   function universityLogin() {
-    router.push(`${process.env.NEXT_PUBLIC_BACKEND_URL}/auth/login/university`);
+    authClient.signIn.social({
+      provider: "google",
+      fetchOptions: {
+        onSuccess: () => {
+          toast({
+            title: "تم تسجيل الدخول بنجاح",
+            description: "جاري تحويلك إلى صفحة الدردشة",
+            className: "bg-green-500",
+          });
+          setTimeout(() => {
+            router.push("/chat");
+          }, 2000);
+        },
+        onError: (error) => {
+          console.error(error);
+          toast({
+            title: "حدث خطأ",
+            description: error.error.message,
+            className: "bg-red-500",
+          });
+        },
+      },
+    });
   }
 
   return (

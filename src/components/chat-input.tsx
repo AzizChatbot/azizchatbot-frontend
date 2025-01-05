@@ -3,10 +3,10 @@
 import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useJWTAuthContext } from "@/lib/Auth";
-import { Message } from "@/types/Chat";
+import { Message } from "@/types/chat";
 import { SendHorizontal } from "lucide-react";
 import { useRouter } from "next/navigation";
+import axios from "axios";
 
 type ChatInputProps = {
   id?: string;
@@ -14,7 +14,6 @@ type ChatInputProps = {
 };
 
 export default function ChatInput({ id, addMessage }: ChatInputProps) {
-  const { apiClient } = useJWTAuthContext();
   const router = useRouter();
   const [isSending, setIsSending] = useState(false);
   const [message, setMessage] = useState("");
@@ -36,9 +35,9 @@ export default function ChatInput({ id, addMessage }: ChatInputProps) {
 
     try {
       if (id) {
-        const msgReq = await apiClient().post(
+        const msgReq = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/chat/${id}/messages`,
-          { userMessage: message }
+          { userMessage: message }, {withCredentials: true}
         );
 
         if (msgReq.status !== 200) {
@@ -53,9 +52,9 @@ export default function ChatInput({ id, addMessage }: ChatInputProps) {
           });
         }
       } else {
-        const msgReq = await apiClient().post(
+        const msgReq = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/chat`,
-          { initialMessage: message }
+          { initialMessage: message }, {withCredentials: true}
         );
 
         if (msgReq.status !== 201) {
