@@ -8,6 +8,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
+  SheetClose,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
@@ -115,12 +116,13 @@ export default function Navbar() {
                     </div>
                   </SheetTitle>
                 </SheetHeader>
-                <div className="flex flex-col gap-4 grow my-8">
+                <div className="flex flex-col gap-4 grow my-8 px-4">
                   {baseNavigation.map((item) => (
                     <Link
                       key={item.name}
                       href={item.href}
                       className="font-semibold"
+                      dir="rtl"
                     >
                       {item.name}
                     </Link>
@@ -129,7 +131,7 @@ export default function Navbar() {
                 <div className="border-t my-4" />
                 <div className="flex flex-col gap-3 pb-4">
                   {authNavigation.map((item) => (
-                    <Button key={item.name} variant={item.variant || "default"}>
+                    <Button key={item.name} variant={item.variant || "default"} className="mx-4">
                       <Link href={item.href}>{item.name}</Link>
                     </Button>
                   ))}

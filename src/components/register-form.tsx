@@ -115,7 +115,9 @@ const RegisterPage = () => {
 
   return (
     <div className="max-w-xs m-auto w-full flex flex-col items-center">
-      <Image src={AzizLogo} alt="Aziz Logo" height={"100"} width={"100"} />
+      <Link href="/">
+        <Image src={AzizLogo} alt="Aziz Logo" height={"100"} width={"100"} />
+      </Link>
       <p className="mt-4 text-xl font-bold tracking-tight">إنشاء حساب جديد</p>
 
       <Button className="mt-8 w-full gap-3" onClick={universityLogin}>
@@ -138,10 +140,15 @@ const RegisterPage = () => {
             control={form.control}
             name="name"
             render={({ field }) => (
-              <FormItem>
+              <FormItem dir="rtl">
                 <FormLabel>الاسم</FormLabel>
                 <FormControl>
-                  <Input type="text" placeholder="محمد علي" className="w-full" {...field} />
+                  <Input
+                    type="text"
+                    placeholder="محمد علي"
+                    className="w-full"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -152,9 +159,14 @@ const RegisterPage = () => {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>البريد الإلكتروني</FormLabel>
+                <FormLabel dir="rtl">البريد الإلكتروني</FormLabel>
                 <FormControl>
-                  <Input type="email" placeholder="mohammed@example.com" className="w-full" {...field} />
+                  <Input
+                    type="email"
+                    placeholder="mohammed@example.com"
+                    className="w-full"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -165,9 +177,14 @@ const RegisterPage = () => {
             name="password"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>الرقم السري</FormLabel>
+                <FormLabel dir="rtl">الرقم السري</FormLabel>
                 <FormControl>
-                  <Input type="password" placeholder="********" className="w-full" {...field} />
+                  <Input
+                    type="password"
+                    placeholder="********"
+                    className="w-full"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -178,9 +195,14 @@ const RegisterPage = () => {
             name="confirmPassword"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>تأكيد الرقم السري</FormLabel>
+                <FormLabel dir="rtl">تأكيد الرقم السري</FormLabel>
                 <FormControl>
-                  <Input type="password" placeholder="********" className="w-full" {...field} />
+                  <Input
+                    type="password"
+                    placeholder="********"
+                    className="w-full"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -194,7 +216,7 @@ const RegisterPage = () => {
 
       <div className="mt-5 space-y-5">
         <p className="text-sm text-center">
-          لديك حساب بالفعل؟ {" "}
+          لديك حساب بالفعل؟{" "}
           <Link
             href="/auth/login"
             className="ml-1 underline text-muted-foreground"

@@ -73,7 +73,7 @@ export default function ChatInput({ id, addMessage }: ChatInputProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex items-center justify-center gap-2 mx-auto w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl"
+      className="flex items-center justify-center gap-2 mx-auto w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl px-2"
     >
       <div className="relative w-full">
         <Input

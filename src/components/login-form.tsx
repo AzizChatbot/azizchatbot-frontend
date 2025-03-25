@@ -103,7 +103,10 @@ const LoginPage = () => {
 
   return (
     <div className="max-w-xs m-auto w-full flex flex-col items-center">
-      <Image src={AzizLogo} alt="Aziz Logo" height={"100"} width={"100"} />
+      <Link href="/">
+        <Image src={AzizLogo} alt="Aziz Logo" height={"100"} width={"100"} />
+      </Link>
+      
       <p className="mt-4 text-xl font-bold tracking-tight">
         تسجيل الدخول الى عزيز
       </p>
@@ -129,9 +132,14 @@ const LoginPage = () => {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>البريد الإلكتروني</FormLabel>
+                <FormLabel dir="rtl">البريد الإلكتروني</FormLabel>
                 <FormControl>
-                  <Input type="email" placeholder="mohammed@example.com" className="w-full" {...field} />
+                  <Input
+                    type="email"
+                    placeholder="mohammed@example.com"
+                    className="w-full"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -142,9 +150,14 @@ const LoginPage = () => {
             name="password"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>الرقم السري</FormLabel>
+                <FormLabel dir="rtl">الرقم السري</FormLabel>
                 <FormControl>
-                  <Input type="password" placeholder="********" className="w-full" {...field} />
+                  <Input
+                    type="password"
+                    placeholder="********"
+                    className="w-full"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
