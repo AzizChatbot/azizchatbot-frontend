@@ -5,7 +5,7 @@ import "./globals.css";
 
 import { ThemeProvider } from "@/components/theme-provider";
 
-import { Toaster } from "@/components/ui/toaster";
+import { Toaster } from "@/components/ui/sonner";
 
 const cairo = Cairo({
   subsets: ["arabic"],
@@ -28,7 +28,7 @@ export default function RootLayout({
       <body className={`${cairo.className} antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {children}
-          <Toaster />
+          <Toaster richColors/>
         </ThemeProvider>
       </body>
     </html>

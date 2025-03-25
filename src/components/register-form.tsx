@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import AzizLogo from "@/../public/AzizLogo.png";
+import KAU from "@/../public/KAU_logo.webp";
+import Image from "next/image";
 
+import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
@@ -13,24 +13,24 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { PasswordInput } from "@/components/ui/password-input";
-import { useToast } from "@/hooks/use-toast";
+import { Separator } from "@/components/ui/separator";
+import { zodResolver } from "@hookform/resolvers/zod";
+import Link from "next/link";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+
+import { authClient } from "@/lib/auth";
 
 import { useRouter } from "next/navigation";
-import { authClient } from "@/lib/auth";
+
+import { toast } from "sonner";
 
 const formSchema = z
   .object({
-    name: z.string().min(1, { message: "الاسم مطلوب" }),
+    name: z
+      .string()
+      .min(3, { message: "يجب أن يحتوي الاسم على 3 أحرف على الأقل" }),
     email: z.string().email({ message: "البريد الإلكتروني غير صحيح" }),
     password: z
       .string()
@@ -55,56 +55,49 @@ const formSchema = z
     path: ["confirmPassword"],
   });
 
-export default function RegisterForm() {
+const RegisterPage = () => {
   const router = useRouter();
-  const { toast } = useToast();
   const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
     defaultValues: {
       name: "",
       email: "",
       password: "",
       confirmPassword: "",
     },
+    resolver: zodResolver(formSchema),
   });
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
+  const onSubmit = async (data: z.infer<typeof formSchema>) => {
     await authClient.signUp.email({
-      name: values.name,
-      email: values.email,
-      password: values.password,
+      name: data.name,
+      email: data.email,
+      password: data.password,
       fetchOptions: {
         onSuccess: () => {
-          toast({
-            title: "تم إنشاء الحساب بنجاح",
-            description: "جاري تحويلك إلى المحادثة",
-            className: "bg-green-500",
+          toast.success("تم إنشاء الحساب بنجاح", {
+            description: "جاري تحويلك إلى صفحة تسجيل الدخول",
           });
           setTimeout(() => {
-            router.push("/chat");
+            router.push("/auth/login");
           }, 2000);
         },
         onError: (error) => {
           console.error(error);
-          toast({
-            title: "حدث خطأ",
+          toast.error("حدث خطأ أثناء إنشاء الحساب", {
             description: error.error.message,
-            className: "bg-red-500",
           });
         },
       },
     });
-  }
+  };
 
   function universityLogin() {
     authClient.signIn.social({
       provider: "google",
       fetchOptions: {
         onSuccess: () => {
-          toast({
-            title: "تم تسجيل الدخول بنجاح",
+          toast.success("تم تسجيل الدخول بنجاح", {
             description: "جاري تحويلك إلى صفحة الدردشة",
-            className: "bg-green-500",
           });
           setTimeout(() => {
             router.push("/chat");
@@ -112,10 +105,8 @@ export default function RegisterForm() {
         },
         onError: (error) => {
           console.error(error);
-          toast({
-            title: "حدث خطأ",
+          toast.error("حدث خطأ أثناء تسجيل الدخول", {
             description: error.error.message,
-            className: "bg-red-500",
           });
         },
       },
@@ -123,127 +114,96 @@ export default function RegisterForm() {
   }
 
   return (
-    <div className="flex flex-col min-h-[50vh] h-full w-full items-center justify-center px-4 rtl">
-      <Card className="mx-auto max-w-sm">
-        <CardHeader>
-          <CardTitle className="text-2xl text-right">إنشاء حساب جديد</CardTitle>
-          <CardDescription className="text-right">
-            يرجى إدخال معلوماتك الشخصية والبريد الإلكتروني وكلمة المرور لإنشاء
-            حساب جديد والاستفادة من جميع خدماتنا
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-              <div className="grid gap-4">
-                <FormField
-                  control={form.control}
-                  name="name"
-                  render={({ field }) => (
-                    <FormItem className="grid gap-2">
-                      <FormLabel htmlFor="name" className="text-right">
-                        الاسم الكامل
-                      </FormLabel>
-                      <FormControl>
-                        <Input
-                          id="name"
-                          placeholder="أحمد محمد"
-                          type="text"
-                          autoComplete="name"
-                          dir="rtl"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage className="text-red-500 text-sm" />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem className="grid gap-2">
-                      <FormLabel htmlFor="email" className="text-right">
-                        البريد الإلكتروني
-                      </FormLabel>
-                      <FormControl>
-                        <Input
-                          id="email"
-                          placeholder="johndoe@mail.com"
-                          type="email"
-                          autoComplete="email"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage className="text-red-500 text-sm" />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="password"
-                  render={({ field }) => (
-                    <FormItem className="grid gap-2">
-                      <FormLabel htmlFor="password" className="text-right">
-                        كلمة المرور
-                      </FormLabel>
-                      <FormControl>
-                        <PasswordInput
-                          id="password"
-                          placeholder="******"
-                          autoComplete="new-password"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage className="text-red-500 text-sm" />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="confirmPassword"
-                  render={({ field }) => (
-                    <FormItem className="grid gap-2">
-                      <FormLabel
-                        htmlFor="confirmPassword"
-                        className="text-right"
-                      >
-                        تأكيد كلمة المرور
-                      </FormLabel>
-                      <FormControl>
-                        <PasswordInput
-                          id="confirmPassword"
-                          placeholder="******"
-                          autoComplete="new-password"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage className="text-red-500 text-sm" />
-                    </FormItem>
-                  )}
-                />
-                <Button type="submit" className="w-full">
-                  إنشاء حساب
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="w-full"
-                  onClick={universityLogin}
-                >
-                  تسجيل الدخول بحساب الجامعة
-                </Button>
-              </div>
-            </form>
-          </Form>
-          <div className="mt-4 text-center text-sm">
-            لديك حساب بالفعل؟{" "}
-            <Link href="/auth/login" className="underline">
-              تسجيل الدخول
-            </Link>
-          </div>
-        </CardContent>
-      </Card>
+    <div className="max-w-xs m-auto w-full flex flex-col items-center">
+      <Image src={AzizLogo} alt="Aziz Logo" height={"100"} width={"100"} />
+      <p className="mt-4 text-xl font-bold tracking-tight">إنشاء حساب جديد</p>
+
+      <Button className="mt-8 w-full gap-3" onClick={universityLogin}>
+        <Image src={KAU} alt="KAU Logo" height={"20"} width={"20"} />
+        تسجيل الدخول بحسابك الجامعي
+      </Button>
+
+      <div className="my-7 w-full flex items-center justify-center overflow-hidden">
+        <Separator />
+        <span className="text-sm px-2">او</span>
+        <Separator />
+      </div>
+
+      <Form {...form}>
+        <form
+          className="w-full space-y-4"
+          onSubmit={form.handleSubmit(onSubmit)}
+        >
+          <FormField
+            control={form.control}
+            name="name"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>الاسم</FormLabel>
+                <FormControl>
+                  <Input type="text" placeholder="محمد علي" className="w-full" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="email"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>البريد الإلكتروني</FormLabel>
+                <FormControl>
+                  <Input type="email" placeholder="mohammed@example.com" className="w-full" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="password"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>الرقم السري</FormLabel>
+                <FormControl>
+                  <Input type="password" placeholder="********" className="w-full" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="confirmPassword"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>تأكيد الرقم السري</FormLabel>
+                <FormControl>
+                  <Input type="password" placeholder="********" className="w-full" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <Button type="submit" className="mt-4 w-full">
+            إنشاء حساب
+          </Button>
+        </form>
+      </Form>
+
+      <div className="mt-5 space-y-5">
+        <p className="text-sm text-center">
+          لديك حساب بالفعل؟ {" "}
+          <Link
+            href="/auth/login"
+            className="ml-1 underline text-muted-foreground"
+          >
+            تسجيل الدخول
+          </Link>
+        </p>
+      </div>
     </div>
   );
-}
+};
+export default RegisterPage;
