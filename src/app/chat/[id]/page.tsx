@@ -77,7 +77,7 @@ export default function ChatPage(props: PageProps) {
 
   return (
     <>
-      <div className="flex-grow overflow-hidden">
+      <div className="grow overflow-hidden">
         <ScrollArea className="h-full w-11/12 mx-auto md:w-3/4">
           <ChatMessageList>
             {messages.map((message, index) => (

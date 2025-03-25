@@ -9,7 +9,7 @@ export default function Features() {
           {/* Icon Block */}
           <div className="text-center">
             <div className="flex justify-center items-center w-12 h-12 bg-primary border rounded-full mx-auto">
-              <PersonStanding className="flex-shrink-0 w-5 h-5 text-primary-foreground" />
+              <PersonStanding className="shrink-0 w-5 h-5 text-primary-foreground" />
             </div>
             <div className="mt-3">
               <h3 className="text-lg font-semibold ">الوصول</h3>
@@ -23,7 +23,7 @@ export default function Features() {
           {/* Icon Block */}
           <div className="text-center">
             <div className="flex justify-center items-center w-12 h-12 bg-primary border rounded-full mx-auto">
-              <SearchCheck className="flex-shrink-0 w-5 h-5 text-primary-foreground" />
+              <SearchCheck className="shrink-0 w-5 h-5 text-primary-foreground" />
             </div>
             <div className="mt-3">
               <h3 className="text-lg font-semibold ">الجودة</h3>
@@ -37,7 +37,7 @@ export default function Features() {
           {/* Icon Block */}
           <div className="text-center">
             <div className="flex justify-center items-center w-12 h-12 bg-primary border rounded-full mx-auto">
-              <Zap className="flex-shrink-0 w-5 h-5 text-primary-foreground" />
+              <Zap className="shrink-0 w-5 h-5 text-primary-foreground" />
             </div>
             <div className="mt-3">
               <h3 className="text-lg font-semibold ">الابتكار</h3>
@@ -51,7 +51,7 @@ export default function Features() {
           {/* Icon Block */}
           <div className="text-center">
             <div className="flex justify-center items-center w-12 h-12 bg-primary border rounded-full mx-auto">
-              <Timer className="flex-shrink-0 w-5 h-5 text-primary-foreground" />
+              <Timer className="shrink-0 w-5 h-5 text-primary-foreground" />
             </div>
             <div className="mt-3">
               <h3 className="text-lg font-semibold ">الأداء</h3>

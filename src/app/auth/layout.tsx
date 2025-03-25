@@ -37,7 +37,7 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
                 src={image}
                 alt="KAU"
                 fill
-                className="object-cover object-center blur-sm"
+                className="object-cover object-center blur-xs"
               />
             </SwiperSlide>
           ))}

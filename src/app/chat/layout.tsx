@@ -11,7 +11,7 @@ export default function ChatLayout({ children }: ChatLayoutProps) {
     <SidebarProvider dir="rtl">
       <ChatSidebar />
       <SidebarInset dir="rtl">
-        <div className="h-[calc(100dvh-theme(spacing.4))] flex flex-col overflow-hidden">
+        <div className="h-[calc(100dvh-(--spacing(4)))] flex flex-col overflow-hidden">
           <div className="flex-none">
             <ChatHeader />
           </div>

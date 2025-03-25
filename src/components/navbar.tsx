@@ -115,7 +115,7 @@ export default function Navbar() {
                     </div>
                   </SheetTitle>
                 </SheetHeader>
-                <div className="flex flex-col gap-4 flex-grow my-8">
+                <div className="flex flex-col gap-4 grow my-8">
                   {baseNavigation.map((item) => (
                     <Link
                       key={item.name}

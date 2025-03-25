@@ -21,7 +21,7 @@ export default function ChatSidebarFooter() {
         <div className="flex items-center justify-center w-10 h-10 bg-muted rounded-full text-sm font-bold text-muted-foreground">
           {user?.name?.[0]  || "U"}
         </div>
-        <p className="flex-grow text-right font-medium text-muted-foreground">
+        <p className="grow text-right font-medium text-muted-foreground">
           {user?.name || "User"}
         </p>
         <Button
