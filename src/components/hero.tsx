@@ -6,7 +6,7 @@ import HeroBg from "@/components/hero-bg";
 import Link from "next/link";
 import Image from "next/image";
 
-import AzizLogo from "@/../public/AzizLogo.png";
+import AzizLogo from "@/../public/AzizLogo.webp";
 
 export default function Hero() {
   return (

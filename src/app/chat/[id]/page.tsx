@@ -14,7 +14,7 @@ import {
 import { ChatMessageList } from "@/components/ui/chat/chat-message-list";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
-import AzizLogo from "@/../public/AzizLogo.png";
+import AzizLogo from "@/../public/AzizLogo.webp";
 
 import ChatInput from "@/components/chat-input";
 

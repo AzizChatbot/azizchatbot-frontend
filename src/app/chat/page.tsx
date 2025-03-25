@@ -1,7 +1,7 @@
 "use client";
 
 import ChatInput from "@/components/chat-input";
-import AzizLogo from "@/../public/AzizLogo.png";
+import AzizLogo from "@/../public/AzizLogo.webp";
 import Image from "next/image";
 
 export default function ChatPage() {

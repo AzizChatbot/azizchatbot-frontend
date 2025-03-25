@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { SidebarHeader } from "@/components/ui/sidebar";
 import { Separator } from "@/components/ui/separator";
 
-import AzizLogo from "@/../public/AzizLogo.png";
+import AzizLogo from "@/../public/AzizLogo.webp";
 
 export default function ChatSidebarHeader() {
   return (

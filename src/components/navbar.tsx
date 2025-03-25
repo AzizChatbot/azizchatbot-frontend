@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
-import AzizLogo from "@/../public/AzizLogo.png";
+import AzizLogo from "@/../public/AzizLogo.webp";
 import Image from "next/image";
 
 import ThemeToggle from "./theme-toggle";

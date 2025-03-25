@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cairo } from "next/font/google";
 
 import "./globals.css";
@@ -15,7 +15,11 @@ const cairo = Cairo({
 export const metadata: Metadata = {
   title: "عزيز المساعد الذكي",
   description: "المساعد الذكي لجامعة الملك عبدالعزيز",
-  viewport: "width=device-width, initial-scale=1",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -28,7 +32,7 @@ export default function RootLayout({
       <body className={`${cairo.className} antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {children}
-          <Toaster richColors/>
+          <Toaster richColors />
         </ThemeProvider>
       </body>
     </html>

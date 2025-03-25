@@ -1,6 +1,6 @@
 "use client";
 
-import AzizLogo from "@/../public/AzizLogo.png";
+import AzizLogo from "@/../public/AzizLogo.webp";
 import KAU from "@/../public/KAU_logo.webp";
 import Image from "next/image";
 
