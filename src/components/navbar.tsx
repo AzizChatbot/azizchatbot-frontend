@@ -8,7 +8,6 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-  SheetClose,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
@@ -44,7 +43,6 @@ const loggedOutNavigation: NavigationItem[] = [
 ];
 
 const loggedInNavigation: NavigationItem[] = [
-  { name: "المعلومات الشخصية", href: "/profile" },
   { name: "تسجيل الخروج", href: "/logout", variant: "outline" },
 ];
 
