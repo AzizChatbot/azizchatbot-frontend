@@ -66,7 +66,23 @@ export default function ChatPage(props: PageProps) {
   }
 
   const addMessage = (newMessage: Message) => {
-    setMessages((prevMessages) => [...prevMessages, newMessage]);
+    setMessages((prevMessages) => {
+      if (newMessage.replaceTemporary) {
+        // Replace the last temporary message with this new one
+        const lastTempIndex = [...prevMessages]
+          .reverse()
+          .findIndex((m) => m.temporary);
+        if (lastTempIndex >= 0) {
+          const actualIndex = prevMessages.length - 1 - lastTempIndex;
+          const updatedMessages = [...prevMessages];
+          updatedMessages[actualIndex] = newMessage;
+          return updatedMessages;
+        }
+      }
+
+      // If no replacement needed or no temporary message found, just append
+      return [...prevMessages, newMessage];
+    });
   };
 
   return (
@@ -82,8 +98,15 @@ export default function ChatPage(props: PageProps) {
                 src={message.role == "user" ? "" : AzizLogo.src}
                 fallback={message.role == "user" ? user?.name.charAt(0) : "🤖"}
               />
-              <ChatBubbleMessage className="text-right">
-                <Markdown>{message.content}</Markdown>
+              <ChatBubbleMessage
+                className="text-right"
+                isLoading={message.isLoading}
+              >
+                {message.isLoading ? (
+                  ""
+                ) : (
+                  <Markdown>{message.content}</Markdown>
+                )}
               </ChatBubbleMessage>
             </ChatBubble>
           ))}

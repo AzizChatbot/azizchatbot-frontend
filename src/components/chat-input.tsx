@@ -7,6 +7,7 @@ import { Message } from "@/types/chat";
 import { SendHorizontal } from "lucide-react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
+import { useMutation } from "@tanstack/react-query";
 
 import {
   AlertDialog,
@@ -25,14 +26,81 @@ type ChatInputProps = {
 
 export default function ChatInput({ id, addMessage }: ChatInputProps) {
   const router = useRouter();
-  const [isSending, setIsSending] = useState(false);
   const [message, setMessage] = useState("");
   const [showRateLimitAlert, setShowRateLimitAlert] = useState(false);
 
+  const sendMessageMutation = useMutation({
+    mutationFn: async (userMessage: string) => {
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/chat/${id}/messages`,
+        { userMessage },
+        { withCredentials: true }
+      );
+      return response.data;
+    },
+    onMutate: () => {
+      // Add a temporary loading message immediately for existing chats
+      if (addMessage) {
+        addMessage({
+          role: "assistant",
+          content: "جاري المعالجة...",
+          timestamp: new Date(),
+          isLoading: true, 
+          temporary: true // Add this flag to identify messages that should be replaced
+        });
+      }
+    },
+    onSuccess: (data) => {
+      // For each chat, we need to update the chat context to remove the loading message
+      // and replace it with the actual response
+      if (addMessage) {
+        // This will tell the parent component to replace the temporary message
+        addMessage({
+          role: "assistant",
+          content: data.assistantMessage,
+          timestamp: new Date(),
+          replaceTemporary: true // Signal to replace the temporary message
+        });
+      }
+    },
+    onError: (error) => {
+      if (axios.isAxiosError(error) && error.response?.status === 429) {
+        setShowRateLimitAlert(true);
+      }
+    }
+  });
+  
+// Mutation for creating new chat
+const createChatMutation = useMutation({
+  mutationFn: async (initialMessage: string) => {
+    const response = await axios.post(
+      `${process.env.NEXT_PUBLIC_BACKEND_URL}/chat`,
+      { initialMessage },
+      { withCredentials: true }
+    );
+    return response.data;
+  },
+  onMutate: () => {
+    // We don't need onMutate for new chats since handleSubmit adds the loading message
+  },
+  onSuccess: (data) => {
+    // For new chats, we just redirect without showing the response
+    // The loading message will remain visible until the redirect happens
+    router.push(`/chat/${data.chatId}`);
+  },
+  onError: (error) => {
+    if (axios.isAxiosError(error) && error.response?.status === 429) {
+      setShowRateLimitAlert(true);
+    }
+  }
+});
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSending(true);
-
+    
+    if (message.trim() === "") return;
+    
+    // Add user message to the UI immediately regardless of chat type
     if (addMessage) {
       const usrMsg: Message = {
         role: "user",
@@ -40,61 +108,32 @@ export default function ChatInput({ id, addMessage }: ChatInputProps) {
         timestamp: new Date(),
       };
       addMessage(usrMsg);
+      
+      // For new chats, also add a temporary "waiting" message
+      if (!id) {
+        addMessage({
+          role: "assistant",
+          content: "جاري المعالجة...",
+          timestamp: new Date(),
+          isLoading: true, // Show loading state
+        });
+      }
     }
-
+    
+    // Clear input field immediately for better UX
+    const userMessage = message;
     setMessage("");
-
-    try {
-      if (id) {
-        const msgReq = await axios.post(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/chat/${id}/messages`,
-          { userMessage: message },
-          { withCredentials: true }
-        );
-
-        if (msgReq.status === 429) {
-          setShowRateLimitAlert(true);
-          return;
-        }
-
-        if (msgReq.status !== 200) {
-          throw new Error("An error occurred");
-        }
-
-        if (addMessage) {
-          addMessage({
-            role: "assistant",
-            content: msgReq.data.assistantMessage,
-            timestamp: new Date(),
-          });
-        }
-      } else {
-        const msgReq = await axios.post(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/chat`,
-          { initialMessage: message },
-          { withCredentials: true }
-        );
-
-        if (msgReq.status === 429) {
-          setShowRateLimitAlert(true);
-          return;
-        }
-
-        if (msgReq.status !== 201) {
-          throw new Error("An error occurred");
-        }
-
-        router.push(`/chat/${msgReq.data.chatId}`);
-      }
-    } catch (error) {
-      console.error(error);
-      if (axios.isAxiosError(error) && error.response?.status === 429) {
-        setShowRateLimitAlert(true);
-      }
-    } finally {
-      setIsSending(false);
+    
+    // Execute the appropriate mutation based on whether this is a new or existing chat
+    if (id) {
+      sendMessageMutation.mutate(userMessage);
+    } else {
+      createChatMutation.mutate(userMessage);
     }
   };
+
+  // Determine if we're in a loading state
+  const isSending = sendMessageMutation.isPending || createChatMutation.isPending;
 
   return (
     <>
