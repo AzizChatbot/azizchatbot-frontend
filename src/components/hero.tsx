@@ -10,17 +10,17 @@ import AzizLogo from "@/../public/AzizLogo.webp";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden py-32">
-      <div className="container mx-auto">
-        <div className="absolute inset-x-0 top-0 z-10 flex size-full items-center justify-center opacity-100">
-          <HeroBg />
-        </div>
-        <div className="mx-auto flex max-w-5xl flex-col items-center">
-          <div className="z-10 flex flex-col items-center gap-6 text-center">
+    <section className="relative overflow-hidden h-[calc(100svh-4rem)] mt-16 flex items-center justify-center">
+      <div className="absolute inset-0 z-10">
+        <HeroBg />
+      </div>
+      <div className="container relative z-20 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-3xl flex-col items-center">
+          <div className="flex flex-col items-center gap-6 text-center">
             <Image src={AzizLogo} alt="logo" height="100" width="100" />
             <Badge variant="outline">من الطلاب للطلاب</Badge>
             <div>
-              <h1 className="mb-6 text-pretty text-2xl font-bold lg:text-5xl">
+              <h1 className="mb-6 text-pretty text-2xl font-bold lg:text-5xl leading-normal">
                 عندك استفسار أكاديمي؟ مع عزيز بتلقى الجواب بثواني
               </h1>
               <p className="text-muted-foreground lg:text-xl">
