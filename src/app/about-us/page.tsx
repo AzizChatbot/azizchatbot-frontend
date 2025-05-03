@@ -5,6 +5,7 @@ import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/navbar";
+import { ShineFormContainer } from "@/components/shine-form-container";
 
 import abdulaziz from "../../../public/us/abdulaziz.png";
 import abdulelah from "../../../public/us/abdulelah.jpg";
@@ -70,42 +71,45 @@ export default function AboutPage() {
                 img: abdulelah.src,
               },
             ].map((member) => (
-              <Card
-                key={member.name}
-                className="flex flex-col items-center justify-center space-y-4 p-4"
-              >
-                <Avatar className="w-40 h-40">
-                  <AvatarImage
-                    src={member.img}
-                    alt={member.name}
-                    className="object-cover"
-                  />
-                  <AvatarFallback>{member.name.charAt(0)}</AvatarFallback>
-                </Avatar>
-                <div className="text-center">
-                  <p className="font-medium">{member.name}</p>
-                  <Badge variant="secondary">{member.role}</Badge>
-                </div>
-              </Card>
+              <ShineFormContainer key={member.name} className="p-0 border-none">
+                <Card
+                  className="flex flex-col items-center justify-center space-y-4 p-4"
+                >
+                  <Avatar className="w-40 h-40">
+                    <AvatarImage
+                      src={member.img}
+                      alt={member.name}
+                      className="object-cover"
+                    />
+                    <AvatarFallback>{member.name.charAt(0)}</AvatarFallback>
+                  </Avatar>
+                  <div className="text-center">
+                    <p className="font-medium">{member.name}</p>
+                    <Badge variant="secondary">{member.role}</Badge>
+                  </div>
+                </Card>
+              </ShineFormContainer>
             ))}
           </div>
 
           <div className="mt-8">
             <h3 className="text-xl font-semibold text-center">المشرف</h3>
-            <Card className="flex flex-col items-center justify-center space-y-4 p-4 mt-4">
-              <Avatar className="w-40 h-40">
-                <AvatarImage
-                  src={ayman.src}
-                  alt="أيمن يفوز"
-                  className="object-cover"
-                />
-                <AvatarFallback>أ</AvatarFallback>
-              </Avatar>
-              <div className="text-center">
-                <p className="font-medium">أيمن يفوز</p>
-                <Badge variant="secondary">المشرف العام</Badge>
-              </div>
-            </Card>
+            <ShineFormContainer className="p-0 border-none mt-4">
+              <Card className="flex flex-col items-center justify-center space-y-4 p-4">
+                <Avatar className="w-40 h-40">
+                  <AvatarImage
+                    src={ayman.src}
+                    alt="أيمن يفوز"
+                    className="object-cover"
+                  />
+                  <AvatarFallback>أ</AvatarFallback>
+                </Avatar>
+                <div className="text-center">
+                  <p className="font-medium">أيمن يفوز</p>
+                  <Badge variant="secondary">المشرف العام</Badge>
+                </div>
+              </Card>
+            </ShineFormContainer>
           </div>
         </section>
 
