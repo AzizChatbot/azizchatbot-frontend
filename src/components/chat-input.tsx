@@ -148,7 +148,7 @@ const createChatMutation = useMutation({
               autoComplete="off"
               name="message"
               placeholder="إسألني..."
-              className="h-12 w-full pl-16"
+              className="h-12 w-full pl-16 focus:outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-input"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
             />
@@ -163,6 +163,10 @@ const createChatMutation = useMutation({
           </div>
         </ShineFormContainer>
       </form>
+
+      <p className="text-center text-xs text-muted-foreground mt-2">
+        عزيز ما زال تحت التطوير، قد تحتوي بعض الاجابات على اخطاء
+      </p>
 
       <AlertDialog
         open={showRateLimitAlert}
