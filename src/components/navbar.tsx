@@ -35,6 +35,7 @@ type NavigationItem = {
 const baseNavigation: NavigationItem[] = [
   { name: "الصفحة الرئيسية", href: "/" },
   { name: "المحادثة", href: "/chat" },
+  { name: "بوت الواتساب", href: "/whatsapp-bot" },
   { name: "من نحن", href: "/about-us" },
 ];
 
