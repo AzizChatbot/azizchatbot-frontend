@@ -35,6 +35,7 @@ type NavigationItem = {
 const baseNavigation: NavigationItem[] = [
   { name: "الصفحة الرئيسية", href: "/" },
   { name: "المحادثة", href: "/chat" },
+  { name: "من نحن", href: "/about-us" },
 ];
 
 const loggedOutNavigation: NavigationItem[] = [
@@ -43,7 +44,7 @@ const loggedOutNavigation: NavigationItem[] = [
 ];
 
 const loggedInNavigation: NavigationItem[] = [
-  { name: "تسجيل الخروج", href: "/logout", variant: "outline" },
+  { name: "تسجيل الخروج", href: "/logout" },
 ];
 
 export default function Navbar() {
