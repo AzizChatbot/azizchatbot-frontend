@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
+import { ShineFormContainer } from "@/components/shine-form-container";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
@@ -103,89 +104,93 @@ const LoginPage = () => {
 
   return (
     <div className="max-w-xs m-auto w-full flex flex-col items-center">
-      <Link href="/">
-        <Image src={AzizLogo} alt="Aziz Logo" height={"100"} width={"100"} />
-      </Link>
-      
-      <p className="mt-4 text-xl font-bold tracking-tight">
-        تسجيل الدخول الى عزيز
-      </p>
-
-      <Button className="mt-8 w-full gap-3" onClick={universityLogin}>
-        <Image src={KAU} alt="KAU Logo" height={"20"} width={"20"} />
-        تسجيل الدخول بحسابك الجامعي
-      </Button>
-
-      <div className="my-7 w-full flex items-center justify-center overflow-hidden">
-        <Separator />
-        <span className="text-sm px-2">او</span>
-        <Separator />
-      </div>
-
-      <Form {...form}>
-        <form
-          className="w-full space-y-4"
-          onSubmit={form.handleSubmit(onSubmit)}
-        >
-          <FormField
-            control={form.control}
-            name="email"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel dir="rtl">البريد الإلكتروني</FormLabel>
-                <FormControl>
-                  <Input
-                    type="email"
-                    placeholder="mohammed@example.com"
-                    className="w-full"
-                    {...field}
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="password"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel dir="rtl">الرقم السري</FormLabel>
-                <FormControl>
-                  <Input
-                    type="password"
-                    placeholder="********"
-                    className="w-full"
-                    {...field}
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <Button type="submit" className="mt-4 w-full">
-            تسجيل الدخول
-          </Button>
-        </form>
-      </Form>
-
-      <div className="mt-5 space-y-5">
-        <Link
-          href="#"
-          className="text-sm block underline text-muted-foreground text-center"
-        >
-          نسيت كلمة المرور؟
-        </Link>
-        <p className="text-sm text-center">
-          ليس لديك حساب؟{" "}
-          <Link
-            href="/auth/register"
-            className="ml-1 underline text-muted-foreground"
-          >
-            انشاء حساب جديد
+      <ShineFormContainer className="w-full">
+        <div className="w-full flex flex-col items-center">
+          <Link href="/">
+            <Image src={AzizLogo} alt="Aziz Logo" height={"100"} width={"100"} />
           </Link>
-        </p>
-      </div>
+          
+          <p className="mt-4 text-xl font-bold tracking-tight">
+            تسجيل الدخول الى عزيز
+          </p>
+
+          <Button className="mt-8 w-full gap-3" onClick={universityLogin}>
+            <Image src={KAU} alt="KAU Logo" height={"20"} width={"20"} />
+            تسجيل الدخول بحسابك الجامعي
+          </Button>
+
+          <div className="my-7 w-full flex items-center justify-center overflow-hidden">
+            <Separator />
+            <span className="text-sm px-2">او</span>
+            <Separator />
+          </div>
+
+          <Form {...form}>
+            <form
+              className="w-full space-y-4"
+              onSubmit={form.handleSubmit(onSubmit)}
+            >
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel dir="rtl">البريد الإلكتروني</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="email"
+                        placeholder="mohammed@example.com"
+                        className="w-full"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel dir="rtl">الرقم السري</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="password"
+                        placeholder="********"
+                        className="w-full"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <Button type="submit" className="mt-4 w-full">
+                تسجيل الدخول
+              </Button>
+            </form>
+          </Form>
+
+          <div className="mt-5 space-y-5">
+            <Link
+              href="#"
+              className="text-sm block underline text-muted-foreground text-center"
+            >
+              نسيت كلمة المرور؟
+            </Link>
+            <p className="text-sm text-center">
+              ليس لديك حساب؟{" "}
+              <Link
+                href="/auth/register"
+                className="ml-1 underline text-muted-foreground"
+              >
+                انشاء حساب جديد
+              </Link>
+            </p>
+          </div>
+        </div>
+      </ShineFormContainer>
     </div>
   );
 };
