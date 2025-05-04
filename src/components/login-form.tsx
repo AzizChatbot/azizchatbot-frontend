@@ -189,19 +189,21 @@ const LoginPage = () => {
 
               {/* Cloudflare Turnstile */}
               <div className="flex w-full justify-center my-2">
-                <Turnstile
-                  siteKey={
-                    process.env.NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY ||
-                    "1x00000000000000000000AA"
-                  }
-                  onSuccess={(token) => setTurnstileToken(token)}
-                  onError={() => setTurnstileToken(null)}
-                  onExpire={() => setTurnstileToken(null)}
-                  options={{
-                    theme: "light",
-                    language: "ar",
-                  }}
-                />
+                <div className="transform scale-90 origin-center">
+                  <Turnstile
+                    siteKey={
+                      process.env
+                        .NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY as string
+                    }
+                    onSuccess={(token) => setTurnstileToken(token)}
+                    onError={() => setTurnstileToken(null)}
+                    onExpire={() => setTurnstileToken(null)}
+                    options={{
+                      theme: "auto",
+                      language: "ar",
+                    }}
+                  />
+                </div>
               </div>
 
               <Button
