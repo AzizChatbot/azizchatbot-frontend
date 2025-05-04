@@ -20,6 +20,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import { Turnstile } from "@marsidev/react-turnstile";
+import { useState } from "react";
 
 import { authClient } from "@/lib/auth";
 
@@ -58,6 +60,8 @@ const formSchema = z
 
 const RegisterPage = () => {
   const router = useRouter();
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+
   const form = useForm<z.infer<typeof formSchema>>({
     defaultValues: {
       name: "",
@@ -69,11 +73,22 @@ const RegisterPage = () => {
   });
 
   const onSubmit = async (data: z.infer<typeof formSchema>) => {
+    // Validate Turnstile token
+    if (!turnstileToken) {
+      toast.error("الرجاء إكمال التحقق الأمني", {
+        description: "يرجى التحقق من أنك لست روبوت",
+      });
+      return;
+    }
+
     await authClient.signUp.email({
       name: data.name,
       email: data.email,
       password: data.password,
       fetchOptions: {
+        headers: {
+          "x-captcha-response": turnstileToken,
+        },
         onSuccess: () => {
           toast.success("تم إنشاء الحساب بنجاح", {
             description: "جاري تحويلك إلى صفحة تسجيل الدخول",
@@ -119,9 +134,16 @@ const RegisterPage = () => {
       <ShineFormContainer className="w-full">
         <div className="w-full flex flex-col items-center">
           <Link href="/">
-            <Image src={AzizLogo} alt="Aziz Logo" height={"100"} width={"100"} />
+            <Image
+              src={AzizLogo}
+              alt="Aziz Logo"
+              height={"100"}
+              width={"100"}
+            />
           </Link>
-          <p className="mt-4 text-xl font-bold tracking-tight">إنشاء حساب جديد</p>
+          <p className="mt-4 text-xl font-bold tracking-tight">
+            إنشاء حساب جديد
+          </p>
 
           <Button className="mt-8 w-full gap-3" onClick={universityLogin}>
             <Image src={KAU} alt="KAU Logo" height={"20"} width={"20"} />
@@ -211,7 +233,29 @@ const RegisterPage = () => {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="mt-4 w-full">
+
+              {/* Cloudflare Turnstile */}
+              <div className="flex w-full justify-center my-2">
+                <Turnstile
+                  siteKey={
+                    process.env.NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY ||
+                    "1x00000000000000000000AA"
+                  }
+                  onSuccess={(token) => setTurnstileToken(token)}
+                  onError={() => setTurnstileToken(null)}
+                  onExpire={() => setTurnstileToken(null)}
+                  options={{
+                    theme: "light",
+                    language: "ar",
+                  }}
+                />
+              </div>
+
+              <Button
+                type="submit"
+                className="mt-4 w-full"
+                disabled={!turnstileToken}
+              >
                 إنشاء حساب
               </Button>
             </form>
