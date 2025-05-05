@@ -1,20 +1,24 @@
 "use client";
 
 import { authClient } from "@/lib/auth";
-import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 export default function LogoutPage() {
-  const router = useRouter();
-  
   useEffect(() => {
-    authClient.signOut();
+    const performLogout = async () => {
+      await authClient.signOut();
+    };
+
+    performLogout();
+
     const redirectTimer = setTimeout(() => {
-      router.push("/");
+      // Redirect to the home page after 2 seconds
+      // We don't use router.push here because we want to ensure the the auth state is cleared by refreshing the page
+      window.location.href = "/";
     }, 2000);
-    
+
     return () => clearTimeout(redirectTimer);
-  }, [router]);
+  });
 
   return (
     <div>
