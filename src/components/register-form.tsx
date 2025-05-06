@@ -16,6 +16,15 @@ import {
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { ShineFormContainer } from "@/components/shine-form-container";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogHeader,
+  AlertDialogFooter,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
@@ -61,6 +70,8 @@ const formSchema = z
 const RegisterPage = () => {
   const router = useRouter();
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [showVerificationDialog, setShowVerificationDialog] = useState(false);
+  const [userEmail, setUserEmail] = useState("");
 
   const form = useForm<z.infer<typeof formSchema>>({
     defaultValues: {
@@ -90,12 +101,8 @@ const RegisterPage = () => {
           "x-captcha-response": turnstileToken,
         },
         onSuccess: () => {
-          toast.success("تم إنشاء الحساب بنجاح", {
-            description: "جاري تحويلك إلى صفحة تسجيل الدخول",
-          });
-          setTimeout(() => {
-            router.push("/auth/login");
-          }, 2000);
+          setUserEmail(data.email);
+          setShowVerificationDialog(true);
         },
         onError: (error) => {
           console.error(error);
@@ -275,6 +282,30 @@ const RegisterPage = () => {
           </div>
         </div>
       </ShineFormContainer>
+
+      <AlertDialog 
+        open={showVerificationDialog} 
+        onOpenChange={setShowVerificationDialog}
+      >
+        <AlertDialogContent dir="rtl">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="md:text-right">تم إنشاء الحساب بنجاح</AlertDialogTitle>
+            <AlertDialogDescription className="md:text-right">
+              تم إرسال رسالة تأكيد إلى بريدك الإلكتروني ({userEmail}). يرجى
+              التحقق من بريدك الإلكتروني لتفعيل حسابك.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogAction
+              onClick={() => {
+                router.push("/auth/login");
+              }}
+            >
+              تسجيل الدخول
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 };
