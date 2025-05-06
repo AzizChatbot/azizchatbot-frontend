@@ -6,10 +6,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ShineFormContainer } from "@/components/shine-form-container";
 
-import abdulaziz from "../../../public/us/abdulaziz.png";
-import abdulelah from "../../../public/us/abdulelah.jpg";
-import mohammed from "../../../public/us/mohammed.jpg";
-import ayman from "../../../public/us/dr_ayman.jpg";
+import abdulaziz from "../../../../public/us/abdulaziz.png";
+import abdulelah from "../../../../public/us/abdulelah.jpg";
+import mohammed from "../../../../public/us/mohammed.jpg";
+import ayman from "../../../../public/us/dr_ayman.jpg";
 
 import Link from "next/link";
 
