@@ -105,7 +105,7 @@ export default function AboutPage() {
                   <AvatarFallback>أ</AvatarFallback>
                 </Avatar>
                 <div className="text-center">
-                  <p className="font-medium">أيمن يفوز</p>
+                  <p className="font-medium">د. أيمن يفوز</p>
                   <Badge variant="secondary">المشرف العام</Badge>
                 </div>
               </Card>
@@ -125,7 +125,6 @@ export default function AboutPage() {
           <ul className="list-disc pl-6">
             <li>الربط مع أنظمة جامعة الملك عبدالعزيز بشكل كامل</li>
             <li>دعم الصوت لتحويل النص إلى كلام والعكس.</li>
-            <li>إضافة ميزة البحث في المحادثات السابقة.</li>
             <li>تحسين فهم اللغة العامية العربية.</li>
           </ul>
         </section>

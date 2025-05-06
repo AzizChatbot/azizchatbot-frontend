@@ -49,9 +49,14 @@ const loggedInNavigation: NavigationItem[] = [
 ];
 
 export default function Navbar() {
-  const session = useSession();
+  const { data: sessionData, isLoading } = useSession();
 
-  const authNavigation = session.data?.user ? loggedInNavigation : loggedOutNavigation;
+  // If auth is still loading, don't render the navbar yet
+  if (isLoading) {
+    return null;
+  }
+  
+  const authNavigation = sessionData?.user ? loggedInNavigation : loggedOutNavigation;
 
   return (
     <nav
