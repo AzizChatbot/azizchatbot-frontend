@@ -4,6 +4,7 @@ import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import Navbar from "@/components/navbar";
 import { ShineFormContainer } from "@/components/shine-form-container";
 
 import abdulaziz from "../../../public/us/abdulaziz.png";
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
+      <Navbar />
       <main className="mx-auto max-w-4xl space-y-12 pt-30 pb-4 px-4" dir="rtl">
         {/* Hero Section */}
         <section className="text-center space-y-4">

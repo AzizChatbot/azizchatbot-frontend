@@ -1,7 +1,8 @@
 import { Metadata } from "next";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import qrCode from "../../../public/whatsapp-qr.png";
+import qrCode from "../../../public/whatsapp-qr.png"; // Ensure the QR code image is saved here
+import Navbar from "@/components/navbar";
 import { Separator } from "@/components/ui/separator";
 
 export const metadata: Metadata = {
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 export default function WhatsAppBotPage() {
   return (
     <>
+      <Navbar />
       <main className="mx-auto max-w-4xl space-y-12 pt-30 pb-4" dir="rtl">
         {/* Hero Section */}
         <section className="text-center space-y-4">
