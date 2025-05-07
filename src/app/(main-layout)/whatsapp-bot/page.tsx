@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import qrCode from "../../../../public/whatsapp-qr.png";
+import qrCode from "../../../public/whatsapp-qr.png";
 import { Separator } from "@/components/ui/separator";
 
 export const metadata: Metadata = {
