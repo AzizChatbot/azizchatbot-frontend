@@ -154,7 +154,7 @@ const createChatMutation = useMutation({
             />
             <Button
               type="submit"
-              className="absolute top-1/2 left-1 transform -translate-y-1/2 h-10 w-10"
+              className="absolute top-1/2 left-2 transform -translate-y-1/2 h-10 w-10"
               variant="secondary"
               disabled={isSending || message.trim() === ""}
             >
@@ -164,7 +164,7 @@ const createChatMutation = useMutation({
         </ShineFormContainer>
       </form>
 
-      <p className="text-center text-xs text-muted-foreground mt-2">
+      <p className="text-center text-xs text-muted-foreground mt-3 mb-1">
         عزيز ما زال تحت التطوير، قد تحتوي بعض الاجابات على اخطاء
       </p>
 
