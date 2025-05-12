@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import { Message } from "@/types/chat";
+import { useEffect } from "react";
 
 export const useChatMessages = (chatId?: string) => {
   const queryClient = useQueryClient();
@@ -25,6 +26,16 @@ export const useChatMessages = (chatId?: string) => {
     enabled: !!chatId,
     staleTime: 5 * 60 * 1000, // 5 minutes
   });
+  
+  // Force a refresh of the data when we navigate to a specific chat ID
+  // This ensures we get the assistant's response after redirection
+  useEffect(() => {
+    if (chatId && chatId !== "new") {
+      // This will ensure the data is fetched from the server 
+      // when we navigate to a specific chat
+      queryClient.invalidateQueries({ queryKey: ["chatMessages", chatId] });
+    }
+  }, [chatId, queryClient]);
 
   const addMessage = (newMessage: Message) => {
     if (!chatId) return;
@@ -61,4 +72,4 @@ export const useChatMessages = (chatId?: string) => {
     error: query.error,
     addMessage
   };
-}; 
+};

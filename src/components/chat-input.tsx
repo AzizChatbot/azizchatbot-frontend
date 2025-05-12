@@ -27,9 +27,9 @@ type ChatInputProps = {
 
 export default function ChatInput({ id, addMessage }: ChatInputProps) {
   const router = useRouter();
-  const queryClient = useQueryClient();
   const [message, setMessage] = useState("");
   const [showRateLimitAlert, setShowRateLimitAlert] = useState(false);
+  const queryClient = useQueryClient();
 
   const sendMessageMutation = useMutation({
     mutationFn: async (userMessage: string) => {
@@ -72,40 +72,43 @@ export default function ChatInput({ id, addMessage }: ChatInputProps) {
     }
   });
   
-  // Mutation for creating new chat
-  const createChatMutation = useMutation({
-    mutationFn: async (initialMessage: string) => {
-      const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/chat`,
-        { initialMessage },
-        { withCredentials: true }
+// Mutation for creating new chat
+const createChatMutation = useMutation({
+  mutationFn: async (initialMessage: string) => {
+    const response = await axios.post(
+      `${process.env.NEXT_PUBLIC_BACKEND_URL}/chat`,
+      { initialMessage },
+      { withCredentials: true }
+    );
+    return response.data;
+  },
+  onSuccess: (data) => {
+    if (addMessage) {
+      // Get the current messages from the "new" chat that we want to transfer
+      // These should include the user's message but exclude any loading messages
+      const currentMessages = queryClient.getQueryData(["chatMessages", "new"]) as Message[] || [];
+      const messagesWithoutLoading = currentMessages.filter(m => !m.isLoading);
+      
+      // Just store the user's message in the new chat cache
+      // The [id] page component will fetch the full conversation including the assistant's response
+      queryClient.setQueryData(
+        ["chatMessages", data.chatId],
+        messagesWithoutLoading
       );
-      return response.data;
-    },
-    onMutate: () => {
-      // We don't need onMutate for new chats since handleSubmit adds the loading message
-    },
-    onSuccess: (data) => {
-      // Initialize the cache for the new chat with the messages from this session
-      if (addMessage && data.chatId) {
-        const currentMessages = queryClient.getQueryData<Message[]>(["chatMessages", "new"]) || [];
-        
-        // Pre-populate the cache for the new chat
-        queryClient.setQueryData(
-          ["chatMessages", data.chatId], 
-          currentMessages
-        );
-        
-        // For new chats, we redirect
-        router.push(`/chat/${data.chatId}`);
-      }
-    },
-    onError: (error) => {
-      if (axios.isAxiosError(error) && error.response?.status === 429) {
-        setShowRateLimitAlert(true);
-      }
+      
+      // Clear the "new" chat messages to reset the home page
+      queryClient.setQueryData(["chatMessages", "new"], []);
     }
-  });
+    
+    // Redirect to the new chat page
+    router.push(`/chat/${data.chatId}`);
+  },
+  onError: (error) => {
+    if (axios.isAxiosError(error) && error.response?.status === 429) {
+      setShowRateLimitAlert(true);
+    }
+  }
+});
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
