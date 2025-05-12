@@ -1,10 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import ChatInput from "@/components/chat-input";
 import AzizLogo from "@/../public/AzizLogo.webp";
 import Image from "next/image";
-import { Message } from "@/types/chat";
 import {
   ChatBubble,
   ChatBubbleAvatar,
@@ -12,14 +10,11 @@ import {
 } from "@/components/ui/chat/chat-bubble";
 import { ChatMessageList } from "@/components/ui/chat/chat-message-list";
 import Markdown from "react-markdown";
+import { useChatMessages } from "@/hooks/use-chat-messages";
 
 export default function ChatPage() {
-  const [messages, setMessages] = useState<Message[]>([]);
-
-  // Simplified addMessage function - just append messages
-  const addMessage = (newMessage: Message) => {
-    setMessages(prevMessages => [...prevMessages, newMessage]);
-  };
+  // Using "new" as a special chat ID for the main page
+  const { messages, addMessage } = useChatMessages("new");
 
   return (
     <div className="flex flex-col h-full">

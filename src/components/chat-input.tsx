@@ -7,7 +7,7 @@ import { Message } from "@/types/chat";
 import { SendHorizontal } from "lucide-react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ShineFormContainer } from "@/components/shine-form-container";
 
 import {
@@ -27,6 +27,7 @@ type ChatInputProps = {
 
 export default function ChatInput({ id, addMessage }: ChatInputProps) {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [message, setMessage] = useState("");
   const [showRateLimitAlert, setShowRateLimitAlert] = useState(false);
 
@@ -71,30 +72,40 @@ export default function ChatInput({ id, addMessage }: ChatInputProps) {
     }
   });
   
-// Mutation for creating new chat
-const createChatMutation = useMutation({
-  mutationFn: async (initialMessage: string) => {
-    const response = await axios.post(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/chat`,
-      { initialMessage },
-      { withCredentials: true }
-    );
-    return response.data;
-  },
-  onMutate: () => {
-    // We don't need onMutate for new chats since handleSubmit adds the loading message
-  },
-  onSuccess: (data) => {
-    // For new chats, we just redirect without showing the response
-    // The loading message will remain visible until the redirect happens
-    router.push(`/chat/${data.chatId}`);
-  },
-  onError: (error) => {
-    if (axios.isAxiosError(error) && error.response?.status === 429) {
-      setShowRateLimitAlert(true);
+  // Mutation for creating new chat
+  const createChatMutation = useMutation({
+    mutationFn: async (initialMessage: string) => {
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/chat`,
+        { initialMessage },
+        { withCredentials: true }
+      );
+      return response.data;
+    },
+    onMutate: () => {
+      // We don't need onMutate for new chats since handleSubmit adds the loading message
+    },
+    onSuccess: (data) => {
+      // Initialize the cache for the new chat with the messages from this session
+      if (addMessage && data.chatId) {
+        const currentMessages = queryClient.getQueryData<Message[]>(["chatMessages", "new"]) || [];
+        
+        // Pre-populate the cache for the new chat
+        queryClient.setQueryData(
+          ["chatMessages", data.chatId], 
+          currentMessages
+        );
+        
+        // For new chats, we redirect
+        router.push(`/chat/${data.chatId}`);
+      }
+    },
+    onError: (error) => {
+      if (axios.isAxiosError(error) && error.response?.status === 429) {
+        setShowRateLimitAlert(true);
+      }
     }
-  }
-});
+  });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -154,7 +165,7 @@ const createChatMutation = useMutation({
             />
             <Button
               type="submit"
-              className="absolute top-1/2 left-2 transform -translate-y-1/2 h-10 w-10"
+              className="absolute top-1/2 left-1 transform -translate-y-1/2 h-10 w-10"
               variant="secondary"
               disabled={isSending || message.trim() === ""}
             >
