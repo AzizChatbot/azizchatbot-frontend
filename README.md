@@ -1,36 +1,119 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AzizChatbot Frontend 🎨
 
-## Getting Started
+A modern, responsive web interface for the AzizChatbot AI - an intelligent Arabic chatbot specialized for King Abdulaziz University (KAU) queries.  Built with Next.js 15 and React 19. 
 
-First, run the development server:
+## ✨ Features
+
+- **Modern UI/UX**: Clean and intuitive chat interface with dark/light theme support
+- **RTL Support**: Full right-to-left support for Arabic language
+- **Responsive Design**: Works seamlessly on desktop and mobile devices
+- **Real-time Chat**: Instant messaging with the AI backend
+- **Cloudflare Turnstile**: Bot protection integration
+- **Particle Effects**: Beautiful animated background using tsParticles
+- **Authentication**: User authentication powered by Better Auth
+- **Markdown Support**: Rich text rendering for AI responses
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 15. 2.4 (with Turbopack)
+- **Language**: TypeScript
+- **UI Library**: React 19
+- **Styling**: Tailwind CSS 4
+- **UI Components**: Radix UI (Accordion, Dialog, Dropdown, Avatar, etc.)
+- **State Management**: TanStack React Query
+- **Forms**: React Hook Form + Zod validation
+- **HTTP Client**: Axios
+- **Icons**: Lucide React, React Icons
+- **Animations**: tw-animate-css, tsParticles
+- **Package Manager**: pnpm
+
+## 📋 Prerequisites
+
+- Node.js 22 or higher
+- pnpm 9. 12. 1+
+
+## 🚀 Installation
+
+### Local Setup
+
+1. Clone the repository:
+   ```bash
+   git clone https://github. com/AzizChatbot/azizchatbot-frontend.git
+   cd azizchatbot-frontend
+   ```
+
+2. Install dependencies:
+   ```bash
+   pnpm install
+   ```
+
+3. Create a `.env` file based on `.env.example`:
+   ```env
+   NEXT_PUBLIC_BACKEND_URL=http://localhost:4000
+   NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY="your-turnstile-site-key"
+   ```
+
+4. Run the development server:
+   ```bash
+   pnpm dev
+   ```
+
+5. Open [http://localhost:3000](http://localhost:3000) in your browser. 
+
+### Production Build
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm build
+pnpm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Docker Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Build and run using Docker Compose:
+   ```bash
+   docker-compose up --build
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   Or using Docker directly:
+   ```bash
+   docker build -t azizchatbot-frontend . 
+   docker run -p 3000:3000 azizchatbot-frontend
+   ```
 
-## Learn More
+## 📁 Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+azizchatbot-frontend/
+├── src/
+│   ├── app/              # Next.js App Router pages
+│   ├── components/       # Reusable React components
+│   ├── hooks/            # Custom React hooks
+│   ├── lib/              # Utility functions and configurations
+│   ├── types/            # TypeScript type definitions
+│   └── middleware.ts     # Next.js middleware
+├── public/               # Static assets
+├── package.json          # Dependencies and scripts
+├── Dockerfile            # Multi-stage Docker build
+├── docker-compose.yaml   # Docker Compose configuration
+├── tailwind.config.ts    # Tailwind CSS configuration
+├── tsconfig.json         # TypeScript configuration
+└── next.config.mjs       # Next. js configuration
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔧 Available Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Command | Description |
+|---------|-------------|
+| `pnpm dev` | Start development server with Turbopack |
+| `pnpm build` | Build for production |
+| `pnpm start` | Start production server |
+| `pnpm lint` | Run ESLint |
 
-## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📄 License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is open source and available under the [MIT License](LICENSE). 
+
+---
+
+<p align="center">Made with ❤️ for King Abdulaziz University</p>
